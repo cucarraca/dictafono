@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a1a">
+    <title>🎤 Dictáfono</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #4CAF50;
+            font-size: 2.5em;
+        }
+        .status-panel {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .primary { background: #4CAF50; color: white; }
+        .danger { background: #f44336; color: white; }
+        .info { background: #2196F3; color: white; }
+        .warning { background: #FF9800; color: white; }
+        button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        #transcript {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 15px;
+            min-height: 200px;
+            font-size: 1.1em;
+            line-height: 1.6;
+            border: 2px solid #333;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 Dictáfono</h1>
+        
+        <div class="status-panel">
+            <div class="status-text" id="status">📱 Listo para iniciar reconocimiento</div>
+            <div id="info">🌙 Tema oscuro | 🎯 Español | ⏱️ Auto-stop 6s</div>
+        </div>
+
+        <div class="controls">
+            <button class="primary" onclick="startRecognition()">
+                <span>▶️</span> Iniciar
+            </button>
+            <button class="danger" onclick="stopRecognition()">
+                <span>⏹️</span> Detener
+            </button>
+            <button class="info" onclick="copyText()">
+                <span>📋</span> Copiar
+            </button>
+            <button class="warning" onclick="clearText()">
+                <span>🗑️</span> Borrar
+            </button>
+            <button class="info" onclick="saveText()">
+                <span>💾</span> Guardar
+            </button>
+        </div>
+
+        <div id="transcript" contenteditable="true">
+            Presiona "Iniciar" para comenzar el reconocimiento de voz...
+        </div>
+    </div>
+
+    <script>
+        let recognition;
+        let isRecording = false;
+        let silenceTimer;
+        
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.lang = 'es-ES';
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            
+            recognition.onstart = function() {
+                isRecording = true;
+                document.getElementById('status').innerHTML = '🎙️ Escuchando... Habla ahora';
+            };
+            
+            recognition.onresult = function(event) {
+                resetSilenceTimer();
+                let transcript = '';
+                for (let i = 0; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                document.getElementById('transcript').innerText = transcript;
+            };
+            
+            recognition.onend = function() {
+                isRecording = false;
+                document.getElementById('status').innerHTML = '✅ Reconocimiento detenido';
+            };
+            
+            recognition.onerror = function(event) {
+                console.log('Error:', event.error);
+                document.getElementById('status').innerHTML = '❌ Error: ' + event.error;
+            };
+        }
+        
+        function startRecognition() {
+            if (recognition && !isRecording) {
+                document.getElementById('transcript').innerText = '';
+                recognition.start();
+                startSilenceTimer();
+            }
+        }
+        
+        function stopRecognition() {
+            if (recognition && isRecording) {
+                recognition.stop();
+                clearTimeout(silenceTimer);
+            }
+        }
+        
+        function startSilenceTimer() {
+            silenceTimer = setTimeout(() => {
+                if (isRecording) {
+                    stopRecognition();
+                    document.getElementById('status').innerHTML = '⏰ Detenido por silencio (6s)';
+                }
+            }, 6000);
+        }
+        
+        function resetSilenceTimer() {
+            clearTimeout(silenceTimer);
+            startSilenceTimer();
+        }
+        
+        function copyText() {
+            const text = document.getElementById('transcript').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                document.getElementById('status').innerHTML = '📋 Texto copiado al portapapeles';
+            });
+        }
+        
+        function clearText() {
+            document.getElementById('transcript').innerText = '';
+            document.getElementById('status').innerHTML = '🗑️ Texto borrado';
+        }
+        
+        function saveText() {
+            const text = document.getElementById('transcript').innerText;
+            const date = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `dictafono_${date}.txt`;
+            a.click();
+            document.getElementById('status').innerHTML = '💾 Archivo guardado';
+        }
+
+        // PWA Installation
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>

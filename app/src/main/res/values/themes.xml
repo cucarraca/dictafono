@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.Dictafono" parent="Theme.AppCompat.DayNight.DarkActionBar">
+        <item name="colorPrimary">@color/primary_dark</item>
+        <item name="android:colorBackground">@color/background_dark</item>
+    </style>
+</resources>

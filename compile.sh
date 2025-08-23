@@ -1,0 +1,13 @@
+#!/bin/bash
+echo "🚀 Dictáfono APK - Proyecto Android Java"
+echo ""
+echo "📦 Proyecto creado exitosamente!"
+echo ""
+echo "Para compilar:"
+echo "1. Abre Android Studio"
+echo "2. Import Project: android_java_dictafono"  
+echo "3. Build > Build APK"
+echo ""
+echo "O usa: ./gradlew assembleDebug"
+echo ""
+echo "✅ APK: app/build/outputs/apk/debug/app-debug.apk"

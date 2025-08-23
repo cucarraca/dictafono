@@ -1,0 +1,122 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_dark"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="🎤 DICTÁFONO"
+        android:textColor="@color/primary_text_dark"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:padding="20dp" />
+
+    <TextView
+        android:id="@+id/textViewStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="🎤 Listo para escuchar"
+        android:textColor="@color/status_inactive"
+        android:textSize="16sp"
+        android:padding="10dp" />
+
+    <EditText
+        android:id="@+id/editTextTranscription"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:background="@drawable/edit_text_style"
+        android:gravity="top|start"
+        android:hint="El texto reconocido aparecerá aquí..."
+        android:inputType="textMultiLine"
+        android:padding="16dp"
+        android:textColor="@color/primary_text_dark"
+        android:textColorHint="@color/secondary_text_dark"
+        android:layout_margin="10dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnPlay"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/button_style"
+            android:text="▶️ PLAY"
+            android:textColor="@color/button_text_dark" />
+
+        <Button
+            android:id="@+id/btnStop"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/button_style"
+            android:text="⏹️ STOP"
+            android:textColor="@color/button_text_dark" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnCopy"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/button_style"
+            android:text="📋 COPIAR"
+            android:textColor="@color/button_text_dark" />
+
+        <Button
+            android:id="@+id/btnDelete"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/button_style"
+            android:text="🗑️ BORRAR"
+            android:textColor="@color/button_text_dark" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/button_style"
+            android:text="💾 GUARDAR"
+            android:textColor="@color/button_text_dark" />
+
+        <Button
+            android:id="@+id/btnSpellCheck"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/button_style"
+            android:text="🔍 ORTOGRAFÍA"
+            android:textColor="@color/button_text_dark" />
+
+    </LinearLayout>
+
+</LinearLayout>
