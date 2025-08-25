@@ -1,29 +1,41 @@
-🎤 DICTÁFONO - APLICACIÓN LISTA PARA USAR
-==========================================
+🎤 DICTÁFONO - GUÍA COMPILACIÓN GITHUB ACTIONS
+==============================================
 
-✅ TU APLICACIÓN ESTÁ COMPLETADA Y FUNCIONANDO
+✅ WORKFLOW PRINCIPAL: .github/workflows/main.yml
 
-🚀 EJECUCIÓN INMEDIATA (PWA):
-----------------------------
-cd /home/r2d2/scripts_ois/apk_android/android_java_dictafono
-chmod +x run.sh
-./run.sh
+🚀 COMPILACIÓN AUTOMÁTICA EN GITHUB:
+-----------------------------------
 
-Luego abre: http://localhost:8000/dictafono_web.html
+1. CREAR REPOSITORIO:
+   • Ve a https://github.com → "New repository"
+   • Nombre: "dictafono-apps"
+   • Clic "Create repository"
 
-🌟 CARACTERÍSTICAS:
-- 🎤 Reconocimiento de voz español
-- 🌙 Interfaz oscura hermosa  
-- ⏱️ Auto-stop 6 segundos silencio
-- 📋 Copiar, Borrar, Guardar texto
-- 📊 Panel estado con emojis
-- 📱 Instalable como app nativa
+2. SUBIR CÓDIGO:
+   cd /home/r2d2/scripts_ois/apk_android
+   git init
+   git add .
+   git commit -m "🎤 Apps Dictáfono"
+   git branch -M main
+   git remote add origin https://github.com/TU-USUARIO/dictafono-apps.git
+   git push -u origin main
 
-🔧 COMPILACIÓN ANDROID (Opcional):
----------------------------------
-Requiere Android Studio en PC/Mac para generar APK.
+3. COMPILACIÓN AUTOMÁTICA:
+   • Se ejecuta automáticamente al hacer push
+   • También manual: Actions → "Run workflow"
 
-El código Java completo está en app/src/main/java/
-Layouts XML en app/src/main/res/layout/
+4. DESCARGAR APK:
+   • Ve a Actions → Clic en el workflow ejecutado
+   • Descarga los "Artifacts":
+     - 📱-Dictáfono-Flutter-APK
+     - 📱-Dictáfono-Android-Java-APK
 
-¡LA APLICACIÓN PWA FUNCIONA PERFECTAMENTE AHORA!
+🎯 QUE SE COMPILA:
+• Flutter APK (recomendada) - Optimizada
+• Android Java APK (nativa) - Ligera
+• Compilación en paralelo (más rápido)
+
+🌐 ALTERNATIVA WEB (INMEDIATA):
+./run.sh → http://localhost:8000/dictafono_web.html
+
+¡TODO AUTOMATIZADO CON GITHUB ACTIONS!

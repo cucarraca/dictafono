@@ -1,4 +1,9 @@
-# Dictáfono And## 🚀 SOLUCIÓN INMEDIATA - PWA (¡FUNCIONA YA!):
+# Dictáfono Android App
+
+![Android CI/CD](https://github.com/cucarraca/dictafono-apps/workflows/Android%20CI/CD/badge.svg)
+![Release APK](https://github.com/cucarraca/dictafono-apps/workflows/Build%20Release%20APK/badge.svg)
+
+## 🚀 SOLUCIÓN INMEDIATA - PWA (¡FUNCIONA YA!):
 
 Tu aplicación Dictáfono está lista para usar ahora mismo:
 
@@ -94,6 +99,62 @@ tar -czf dictafono.tar.gz android_java_dictafono/
 - MainActivity.java: ✅ Completo (297 líneas)
 - SpellChecker.java: ✅ Completo
 - FileManager.java: ✅ Completo
+- Layout XML: ✅ Completo
+- Recursos: ✅ Completo
+- Permisos: ✅ Configurado
+
+## 🚀 COMPILACIÓN AUTOMÁTICA CON GITHUB ACTIONS
+
+¡Tu aplicación ya está configurada para compilar automáticamente en GitHub!
+
+### 📋 Workflows Configurados:
+- **Android CI/CD**: Compila en cada push y PR
+- **Release APK**: Genera APK firmado con tags
+
+### 🔧 Pasos para usar GitHub Actions:
+
+#### 1. Subir el código a GitHub:
+```bash
+# Inicializar git (si no está inicializado)
+git init
+
+# Agregar todos los archivos
+git add .
+
+# Hacer commit
+git commit -m "Add Dictáfono Android app with GitHub Actions"
+
+# Conectar con GitHub (reemplaza con tu usuario)
+git remote add origin https://github.com/cucarraca/dictafono-apps.git
+
+# Subir a GitHub
+git push -u origin main
+```
+
+#### 2. Ver la compilación automática:
+1. Ve a tu repositorio en GitHub
+2. Click en la pestaña **"Actions"**
+3. Verás los workflows ejecutándose automáticamente
+
+#### 3. Descargar APK compilado:
+1. En **Actions** → Selecciona un workflow completado
+2. En **"Artifacts"** descarga:
+   - `debug-apk`: APK para desarrollo/testing
+
+#### 4. Para generar Release APK:
+```bash
+# Crear tag de versión
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+### ✨ Ventajas GitHub Actions:
+- ✅ Compilación automática en la nube
+- ✅ APK generado sin Android Studio local
+- ✅ Funciona desde cualquier dispositivo
+- ✅ Historial de builds
+- ✅ APKs descargables directamente
+- ✅ CI/CD profesional
 - Layout XML: ✅ Completo
 - Recursos: ✅ Completo
 - Permisos: ✅ Configurado
